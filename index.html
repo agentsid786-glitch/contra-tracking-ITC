@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dhanush Mobile</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-screen {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px 24px 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Top Navigation Bar */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #edf2f7;
+      margin-bottom: 20px;
+    }
+
+    .menu-icon {
+      font-size: 22px;
+      color: #1a202c;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .app-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0b1f44;
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+
+    .user-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 10px;
+      color: #4a5568;
+    }
+
+    .user-profile svg {
+      width: 22px;
+      height: 22px;
+      fill: #0b1f44;
+      margin-bottom: 2px;
+    }
+
+    /* Form Layout */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Dropdowns */
+    .select-wrapper {
+      position: relative;
+    }
+
+    .custom-select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: #2d3748;
+      background-color: #ffffff;
+      border: 1.5px solid #0b1f44;
+      border-radius: 8px;
+      appearance: none;
+      outline: none;
+      font-weight: 500;
+    }
+
+    .custom-select:focus {
+      border-color: #004b87;
+    }
+
+    .select-arrow {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      width: 12px;
+      height: 12px;
+      border-left: 2px solid #0b1f44;
+      border-bottom: 2px solid #0b1f44;
+      transform: translateY(-70%) rotate(-45deg);
+    }
+
+    /* Shop Type Pill Switch */
+    .pill-group {
+      display: flex;
+      background: #e2e8f0;
+      border-radius: 20px;
+      padding: 3px;
+    }
+
+    .pill-group input[type="radio"] {
+      display: none;
+    }
+
+    .pill-group label {
+      flex: 1;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4a5568;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-group input[type="radio"]:checked + label {
+      background: #0b1f44;
+      color: #ffffff;
+    }
+
+    /* Photo Upload Box */
+    .photo-card {
+      border: 1.5px dashed #a0aec0;
+      background-color: #f7fafc;
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .photo-card svg {
+      width: 28px;
+      height: 28px;
+      fill: #718096;
+      margin-bottom: 6px;
+    }
+
+    .photo-card span {
+      font-size: 13px;
+      color: #4a5568;
+      font-weight: 500;
+    }
+
+    .photo-card input[type="file"] {
+      display: none;
+    }
+
+    /* Submit Button */
+    .submit-container {
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #0b1f44;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(11, 31, 68, 0.2);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+      background: #003366;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-screen">
+    
+    <!-- Top Navigation Header -->
+    <div class="nav-bar">
+      <div class="menu-icon">&#9776;</div>
+      <h1 class="app-title">DHANUSH</h1>
+      <div class="user-profile">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+        <span>Welcome user</span>
+      </div>
+    </div>
+
+    <!-- Shop Name Section -->
+    <div class="form-group">
+      <label class="field-label">Shop Name</label>
+      <div class="select-wrapper">
+        <select class="custom-select" id="shopSelect">
+          <option value="" disabled selected>Select a shop</option>
+          <option value="Murugan Traders">Murugan Traders</option>
+          <option value="Saravana General Store">Saravana General Store</option>
+          <option value="Sri Balaji Maligai">Sri Balaji Maligai</option>
+          <option value="Kannan Kiosk">Kannan Kiosk</option>
+          <option value="Lakshmi Pan Shop">Lakshmi Pan Shop</option>
+        </select>
+        <div class="select-arrow"></div>
+      </div>
+    </div>
+
+    <!-- Shop Type Toggle -->
+    <div class="form-group">
+      <label class="field-label">Shop Type</label>
+      <div class="pill-group">
+        <input type="radio" id="retail" name="shopType" value="Retail Counter" checked>
+        <label for="retail">Retail Counter</label>
+        <input type="radio" id="wholesale" name="shopType" value="Wholesale Hub">
+        <label for="wholesale">Wholesale Hub</label>
+      </div>
+    </div>
+
+    <!-- Brand Name Section -->
+    <div class="form-group">
+      <label class="field-label">Brand Name</label>
+      <div class="select-wrapper">
+        <select class="custom-select" id="brandSelect">
+          <option value="" disabled selected>Select Brand</option>
+          <option value="Paris">Paris</option>
+          <option value="Esse">Esse</option>
+          <option value="Win">Win</option>
+          <option value="Gudang Garam">Gudang Garam</option>
+          <option value="Other / Unknown">Other / Unknown</option>
+        </select>
+        <div class="select-arrow"></div>
+      </div>
+    </div>
+
+    <!-- Photo Section -->
+    <div class="form-group">
+      <label class="field-label">Photograph</label>
+      <label class="photo-card" id="photoContainer">
+        <input type="file" id="cameraInput" accept="image/*" capture="environment">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/>
+        </svg>
+        <span id="photoLabel">Add Photo (Optional)</span>
+      </label>
+    </div>
+
+    <!-- Submit Action -->
+    <div class="submit-container">
+      <button class="btn-submit" onclick="handleSubmit()">SUBMIT</button>
+    </div>
+
+  </div>
+
+  <script>
+    // Silent GPS Coordinate Holder (Defaults to Coimbatore coordinates if permission blocked)
+    let currentLat = "11.0168";
+    let currentLon = "76.9558";
+
+    // Auto-fetch real device coordinates in the background
+    window.addEventListener('load', () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            currentLat = pos.coords.latitude.toFixed(4);
+            currentLon = pos.coords.longitude.toFixed(4);
+          },
+          (err) => {
+            console.log("Using default Coimbatore fallback coordinates.");
+          },
+          { enableHighAccuracy: true, timeout: 4000 }
+        );
+      }
+    });
+
+    // Update photo label when a file/picture is taken
+    document.getElementById('cameraInput').addEventListener('change', function(e) {
+      if (this.files && this.files[0]) {
+        document.getElementById('photoLabel').innerText = "✅ Image Attached";
+      }
+    });
+
+    // Handle Form Submit & Show Output Alert
+    function handleSubmit() {
+      const shop = document.getElementById('shopSelect').value;
+      const type = document.querySelector('input[name="shopType"]:checked').value;
+      const brand = document.getElementById('brandSelect').value;
+
+      if (!shop) {
+        alert("Please select a Shop Name.");
+        return;
+      }
+      if (!brand) {
+        alert("Please select a Brand Name.");
+        return;
+      }
+
+      // Demonstration confirmation
+      alert(
+        `✅ INTEL LOGGED SUCCESSFULLY\n\n` +
+        `• Shop: ${shop}\n` +
+        `• Type: ${type}\n` +
+        `• Brand: ${brand}\n` +
+        `• Location: ${currentLat}° N, ${currentLon}° E\n` +
+        `• Status: Synced to Central Intelligence Server`
+      );
+
+      // Reset form fields
+      document.getElementById('shopSelect').value = "";
+      document.getElementById('brandSelect').value = "";
+      document.getElementById('photoLabel').innerText = "Add Photo (Optional)";
+    }
+  </script>
+
+</body>
+</html>
